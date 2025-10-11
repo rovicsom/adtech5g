@@ -1,664 +1,363 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5G and Future Network Technologies: Executive Report 2025</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            border-radius: 0 0 20px 20px;
-            overflow: hidden;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            padding: 3rem 2rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: float 20s infinite linear;
-        }
-
-        @keyframes float {
-            0% { transform: translate(-50%, -50%) rotate(0deg); }
-            100% { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .header .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            position: relative;
-            z-index: 1;
-        }
-
-        .nav {
-            background: #2c3e50;
-            padding: 1rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-
-        .nav a {
-            color: white;
-            text-decoration: none;
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .nav a:hover {
-            background: #3498db;
-            transform: translateY(-2px);
-        }
-
-        .content {
-            padding: 2rem;
-        }
-
-        .section {
-            margin-bottom: 3rem;
-            scroll-margin-top: 80px;
-        }
-
-        .section h2 {
-            color: #2c3e50;
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 0.5rem;
-            position: relative;
-        }
-
-        .section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -3px;
-            left: 0;
-            width: 50px;
-            height: 3px;
-            background: linear-gradient(90deg, #e74c3c, #f39c12);
-            border-radius: 2px;
-        }
-
-        .section h3 {
-            color: #34495e;
-            font-size: 1.4rem;
-            margin: 1.5rem 0 1rem 0;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .stat-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
-            transform: translateY(0);
-            transition: all 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 1rem;
-            opacity: 0.9;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .feature-card {
-            background: #f8f9fa;
-            padding: 1.5rem;
-            border-radius: 10px;
-            border-left: 4px solid #3498db;
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover {
-            background: #e3f2fd;
-            transform: translateX(5px);
-        }
-
-        .feature-card h4 {
-            color: #2c3e50;
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-        }
-
-        .applications-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-
-        .application-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-        }
-
-        .application-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-        }
-
-        .application-header {
-            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
-            color: white;
-            padding: 1.5rem;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .application-content {
-            padding: 1.5rem;
-        }
-
-        .challenge-item {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 1rem;
-            margin: 1rem 0;
-            border-radius: 0 8px 8px 0;
-        }
-
-        .challenge-item h4 {
-            color: #856404;
-            margin-bottom: 0.5rem;
-        }
-
-        .future-vision {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 3rem;
-            border-radius: 20px;
-            margin: 2rem 0;
-            text-align: center;
-        }
-
-        .future-vision h3 {
-            color: white;
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .timeline {
-            display: flex;
-            justify-content: space-between;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .timeline-item {
-            background: rgba(255,255,255,0.1);
-            padding: 1.5rem;
-            border-radius: 10px;
-            text-align: center;
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .timeline-year {
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-
-        .conclusion {
-            background: #2c3e50;
-            color: white;
-            padding: 3rem 2rem;
-            border-radius: 20px;
-            margin-top: 3rem;
-        }
-
-        .conclusion h2 {
-            color: white;
-            border-bottom-color: #3498db;
-        }
-
-        .key-points {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-
-        .key-point {
-            background: rgba(255,255,255,0.1);
-            padding: 1.5rem;
-            border-radius: 10px;
-        }
-
-        .key-point h4 {
-            color: #3498db;
-            margin-bottom: 1rem;
-        }
-
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 1.8rem;
-            }
-
-            .nav ul {
-                flex-direction: column;
-                align-items: center;
-                gap: 0.5rem;
-            }
-
-            .content {
-                padding: 1rem;
-            }
-
-            .stats-grid,
-            .features-grid,
-            .applications-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .timeline {
-                flex-direction: column;
-            }
-        }
-
-        .scroll-to-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: #3498db;
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: none;
-            cursor: pointer;
-            font-size: 1.2rem;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
-            transition: all 0.3s ease;
-        }
-
-        .scroll-to-top:hover {
-            background: #2980b9;
-            transform: translateY(-3px);
-        }
-
-        .scroll-to-top.visible {
-            display: flex;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA Perfumes - Discover Your Signature Scent</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ["Playfair Display", "serif"],
+            sans: ["Inter", "sans-serif"],
+          },
+          colors: {
+            gold: "#D4AF37",
+            beige: "#F5F5DC",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+    }
+    h1,
+    h2,
+    h3 {
+      font-family: "Playfair Display", serif;
+    }
+    .hero-bg {
+      background: linear-gradient(135deg, #f9fafb 0%, #e5e7eb 100%),
+        url("https://images.unsplash.com/photo-1587016154035-b3eaa35fef26?auto=format&fit=crop&w=2070&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+    .product-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-hover:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .carousel {
+      position: relative;
+      overflow: hidden;
+    }
+    .carousel-inner {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    .carousel-item {
+      min-width: 100%;
+    }
+  </style>
 </head>
-<body>
-    <div class="container">
-        <header class="header">
-            <h1>5G and Future Network Technologies</h1>
-            <div class="subtitle">Executive Report 2025</div>
-        </header>
-
-        <nav class="nav">
-            <ul>
-                <li><a href="#introduction">Introduction</a></li>
-                <li><a href="#features">Key Features</a></li>
-                <li><a href="#applications">Applications</a></li>
-                <li><a href="#challenges">Challenges</a></li>
-                <li><a href="#future">Future Networks</a></li>
-                <li><a href="#conclusion">Conclusion</a></li>
-            </ul>
-        </nav>
-
-        <main class="content">
-            <section id="introduction" class="section">
-                <h2>Introduction</h2>
-                <p>Fifth-generation (5G) wireless technology represents a paradigm shift in telecommunications, transcending traditional mobile communications to become a foundational infrastructure for digital transformation. As of early 2025, 5G has reached a global inflection point with more than 2.25 billion connections worldwide, adoption accelerating at a rate four times faster than 4G during its corresponding growth phase.</p>
-
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <span class="stat-number">2.25B</span>
-                        <span class="stat-label">Global 5G Connections</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number">60%</span>
-                        <span class="stat-label">World Population with 5G Access</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number">90%</span>
-                        <span class="stat-label">Projected US Adoption by 2030</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number">4x</span>
-                        <span class="stat-label">Faster Adoption than 4G</span>
-                    </div>
-                </div>
-
-                <p>Unlike previous generations that primarily enhanced mobile broadband, 5G enables convergence of physical and digital worlds through ultra-reliable, low-latency connectivity supporting massive device ecosystems.</p>
-            </section>
-
-            <section id="features" class="section">
-                <h2>Key Features of 5G</h2>
-
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <h4>🚀 Ultra-High Speed</h4>
-                        <p><strong>U.S. 5G Standalone:</strong> 388.44 Mbps median download speeds in Q4 2024</p>
-                        <p><strong>Global Leader:</strong> South Korea averaging 435 Mbps</p>
-                        <p>Outperforming Japan (254.18 Mbps) and China (224.82 Mbps)</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h4>⚡ Ultra-Low Latency</h4>
-                        <p><strong>1 millisecond latency</strong> enabling real-time applications requiring instantaneous response times</p>
-                        <p>Critical for autonomous vehicles, remote surgery, and industrial automation</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h4>🌐 Massive Connectivity</h4>
-                        <p><strong>1 million devices per km²</strong> supporting exponential IoT growth</p>
-                        <p>Accommodates smart cities, industrial IoT, and massive sensor networks</p>
-                    </div>
-                </div>
-
-                <h3>Network Slicing</h3>
-                <p>Network slicing enables communication service providers to manage diverse needs of enhanced Mobile Broadband (eMBB), Ultra-Reliable Low-Latency Communications (URLLC), and massive Machine-Type Communications (mMTC) applications.</p>
-
-                <div class="stat-card" style="margin: 1rem 0; max-width: 400px;">
-                    <span class="stat-number">$5.07B</span>
-                    <span class="stat-label">Network Slicing Market by 2030 (43.3% CAGR)</span>
-                </div>
-
-                <h3>Edge Computing Integration</h3>
-                <p>Multi-Access Edge Computing (MEC) optimizes 5G network resources by bringing computation closer to data sources, enabling real-time data processing, reduced bandwidth consumption, enhanced privacy and security, and support for latency-critical applications.</p>
-            </section>
-
-            <section id="applications" class="section">
-                <h2>Applications Across Industries</h2>
-
-                <div class="applications-grid">
-                    <div class="application-card">
-                        <div class="application-header">🏙️ Smart Cities</div>
-                        <div class="application-content">
-                            <ul>
-                                <li><strong>Intelligent Transportation:</strong> Smart traffic management reducing congestion</li>
-                                <li><strong>Public Safety:</strong> Real-time monitoring and predictive policing</li>
-                                <li><strong>Environmental Monitoring:</strong> IoT sensors for air quality and waste management</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="application-card">
-                        <div class="application-header">🏥 Healthcare</div>
-                        <div class="application-content">
-                            <ul>
-                                <li><strong>Remote Surgery:</strong> Ultra-low latency precision procedures</li>
-                                <li><strong>Real-time Monitoring:</strong> Continuous patient vital tracking</li>
-                                <li><strong>Emergency Response:</strong> Instant critical care communication</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="application-card">
-                        <div class="application-header">🚗 Autonomous Vehicles</div>
-                        <div class="application-content">
-                            <ul>
-                                <li><strong>V2X Communication:</strong> Vehicle-to-Everything connectivity</li>
-                                <li><strong>Safety Enhancement:</strong> Real-time hazard detection</li>
-                                <li><strong>Traffic Optimization:</strong> Coordinated autonomous networks</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="application-card">
-                        <div class="application-header">🏭 Industrial IoT</div>
-                        <div class="application-content">
-                            <ul>
-                                <li><strong>Smart Factory Automation:</strong> Interconnected production systems</li>
-                                <li><strong>Predictive Maintenance:</strong> Real-time equipment monitoring</li>
-                                <li><strong>Quality Control:</strong> Automated inspection systems</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="challenges" class="section">
-                <h2>Current Challenges</h2>
-
-                <div class="challenge-item">
-                    <h4>💰 Infrastructure Investment and Costs</h4>
-                    <p><strong>Global 5G spending:</strong> $1.1 trillion by 2025</p>
-                    <p><strong>Base station costs:</strong> $100,000 - $200,000 per site</p>
-                    <p><strong>Capital expenditures:</strong> 60% increase from 2020-2025</p>
-                </div>
-
-                <div class="challenge-item">
-                    <h4>🔐 Security and Cybersecurity Risks</h4>
-                    <p>5G-Advanced supports massive IoT and critical infrastructure, significantly expanding attack surfaces. Improperly deployed networks may be vulnerable to disruption and manipulation.</p>
-                    <ul>
-                        <li>Expanded attack surfaces from increased device connectivity</li>
-                        <li>Supply chain security challenges</li>
-                        <li>Need for end-to-end encryption and authentication</li>
-                    </ul>
-                </div>
-
-                <div class="challenge-item">
-                    <h4>📡 Spectrum Allocation and Management</h4>
-                    <p>The United States faces challenges managing spectrum for federal and non-federal uses, resulting in relatively slow approval of new spectrum bands for commercial 5G development.</p>
-                </div>
-
-                <div class="challenge-item">
-                    <h4>🌱 Energy Efficiency and Environmental Impact</h4>
-                    <p>Network densification requirements and increased computational demands pose sustainability challenges, requiring innovations in energy-efficient technologies and green network architectures.</p>
-                </div>
-            </section>
-
-            <section id="future" class="section">
-                <h2>Future Networks: Beyond 5G and 6G Vision</h2>
-
-                <div class="future-vision">
-                    <h3>6G Technology Roadmap</h3>
-                    <p>6G will build on 5G, evolving towards the needs of 2030 and beyond, with first commercial releases expected in 2030. 6G will offer data rates reaching terabits per second (Tbps), microsecond-level latency, and ultra-high network reliability.</p>
-
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-year">2025</div>
-                            <div>5G Maturation</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-year">2028</div>
-                            <div>6G Standards</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-year">2030</div>
-                            <div>6G Commercial Launch</div>
-                        </div>
-                    </div>
-                </div>
-
-                <h3>Key 6G Innovations</h3>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <h4>🔬 Advanced Frequency Spectrum</h4>
-                        <p>6G will expand into higher frequencies, potentially up to <strong>10 THz</strong>, with applications above 100 GHz as part of THz communications.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h4>🤖 AI-Native Architecture</h4>
-                        <p>Quantum computing and quantum machine learning as core 6G enablers, with ML/AI systems supporting intelligent automated network management.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h4>🛰️ Integrated Sensing and Communication</h4>
-                        <p>Synchronized distributed massive MIMO, extreme MIMO, non-terrestrial networks, and integrated communication and sensing.</p>
-                    </div>
-                </div>
-
-                <h3>Revolutionary Applications</h3>
-                <p>6G will enable wide-area mixed reality, massive twinning, autonomous mobility, and simultaneous location and mapping services. The Internet of senses will allow digital sensory experiences similar to physical world experiences.</p>
-
-                <div class="application-card" style="margin: 1rem 0;">
-                    <div class="application-header">🌐 Cyber-Physical Integration</div>
-                    <div class="application-content">
-                        <p>Future 6G networks will bridge physical things, people and activities into a fully cyber-physical world where digital and physical worlds merge.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="global-competition" class="section">
-                <h2>Global Competition and Standardization</h2>
-                <p>In February 2024, the U.S., Australia, Canada, Czech Republic, Finland, France, Japan, South Korea, Sweden and U.K. released a joint statement supporting shared principles for 6G for "open, free, global, interoperable, reliable, resilient, and secure connectivity".</p>
-                
-                <p><strong>Standards Development:</strong> Standardization bodies such as 3GPP and ETSI, along with industry groups like the Next Generation Mobile Networks (NGMN) Alliance, are expected to play key roles in 6G development.</p>
-            </section>
-
-            <div class="conclusion">
-                <h2>Conclusion</h2>
-                <p>5G technology has matured from experimental phase to foundational digital infrastructure, enabling transformative applications across industries while facing significant deployment and security challenges. 5G serves as a foundational platform—increasingly essential to the functioning of digital economies and modern society.</p>
-
-                <div class="key-points">
-                    <div class="key-point">
-                        <h4>Current State</h4>
-                        <p>With global deployment accelerating and 2110 grants and 76,247 patents highlighting continuous technological advancement, 5G is transitioning from connectivity infrastructure to application enablement platform.</p>
-                    </div>
-
-                    <div class="key-point">
-                        <h4>Future Vision</h4>
-                        <p>By 2030, 5G will have shaped industry and society for 10 years, with first 6G networks deployed and envisioned use cases becoming reality. The evolution toward 6G promises convergence of physical and digital realms.</p>
-                    </div>
-
-                    <div class="key-point">
-                        <h4>Strategic Imperatives</h4>
-                        <p>Success in next-generation networks requires coordinated investment in infrastructure, spectrum allocation, cybersecurity frameworks, and international standardization efforts.</p>
-                    </div>
-                </div>
-
-                <p style="text-align: center; margin-top: 2rem; font-size: 1.1rem; font-weight: bold;">The trajectory from 5G to 6G represents fundamental transformation in how societies interact with digital infrastructure, positioning networks as platforms for innovation, economic growth, and global competitiveness in the digital age.</p>
-            </div>
-        </main>
+<body class="bg-white text-gray-800">
+  <!-- Hero Section -->
+  <section
+    class="hero-bg h-screen flex items-center justify-center text-center text-white px-4"
+  >
+    <div class="max-w-4xl mx-auto">
+      <h1
+        class="text-5xl md:text-7xl font-serif font-bold mb-6 drop-shadow-lg"
+      >
+        Discover Your Signature Scent.
+      </h1>
+      <p class="text-xl md:text-2xl mb-8 font-light leading-relaxed">
+        Indulge in the elegance of AURA Perfumes, where timeless luxury meets
+        exquisite craftsmanship.
+      </p>
+      <a
+        href="#products"
+        class="bg-gold text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-opacity-90 transition-colors duration-300 shadow-lg"
+        >Shop Now</a
+      >
     </div>
+  </section>
 
-    <button class="scroll-to-top" onclick="scrollToTop()">↑</button>
+  <!-- Product Grid Section -->
+  <section id="products" class="py-20 px-4 bg-beige">
+    <div class="container mx-auto">
+      <h2
+        class="text-4xl font-serif font-bold text-center mb-12 text-gray-800"
+      >
+        Our Collection
+      </h2>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
+      <div class="flex justify-center mb-8">
+        <select
+          id="filter"
+          class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
+        >
+          <option value="all">All Scents</option>
+          <option value="floral">Floral</option>
+          <option value="woody">Woody</option>
+          <option value="citrus">Citrus</option>
+          <option value="oriental">Oriental</option>
+        </select>
+      </div>
+
+      <div
+        id="product-grid"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6"
+      ></div>
+    </div>
+  </section>
+
+  <!-- Featured Section -->
+  <section class="py-20 px-4 bg-white">
+    <div class="container mx-auto">
+      <h2
+        class="text-4xl font-serif font-bold text-center mb-12 text-gray-800"
+      >
+        Best Sellers
+      </h2>
+      <div
+        id="featured-grid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+      ></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 px-4 bg-beige">
+    <div class="container mx-auto">
+      <h2
+        class="text-4xl font-serif font-bold text-center mb-12 text-gray-800"
+      >
+        What Our Customers Say
+      </h2>
+      <div class="carousel max-w-2xl mx-auto relative">
+        <div class="carousel-inner" id="carousel-inner"></div>
+        <button
+          onclick="prevSlide()"
+          class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-gold text-white p-2 rounded-full hover:bg-opacity-90"
+        >
+          &lt;
+        </button>
+        <button
+          onclick="nextSlide()"
+          class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-gold text-white p-2 rounded-full hover:bg-opacity-90"
+        >
+          &gt;
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12 px-4">
+    <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-2xl font-serif font-bold mb-4">AURA Perfumes</h3>
+        <p class="text-gray-400">Timeless scents for the modern soul.</p>
+      </div>
+      <div>
+        <h4 class="text-lg font-medium mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-gold">About</a></li>
+          <li><a href="#" class="hover:text-gold">Contact</a></li>
+          <li><a href="#" class="hover:text-gold">Terms</a></li>
+          <li><a href="#" class="hover:text-gold">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-lg font-medium mb-4">Newsletter</h4>
+        <form class="flex mb-4">
+          <input
+            type="email"
+            placeholder="Your email"
+            class="px-4 py-2 rounded-l-lg bg-gray-800 text-white flex-1 focus:outline-none"
+          />
+          <button
+            type="submit"
+            class="bg-gold px-6 py-2 rounded-r-lg hover:bg-opacity-90"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+    <div
+      class="text-center mt-8 pt-8 border-t border-gray-800 text-gray-400"
+    >
+      © 2025 AURA Perfumes. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // ✅ Verified visible perfume images (bottles/packaging)
+    const perfumeImages = [
+      "https://i.postimg.cc/T3xpYbQ3/edoardo-cuoghi-ufuchd-Zawng-unsplash.jpg", // visible
+  "https://i.postimg.cc/wTXjPvzc/sad.avif", // visible
+  "https://i.postimg.cc/ZKSTrSNW/dsa.avif", // visible
+  "https://i.postimg.cc/yNtKW4B6/gfd.avif", // visible
+  "https://i.postimg.cc/fWxsWrPz/ghdsas.avif", // visible
+  "https://i.postimg.cc/SsCBsnDH/paskdo.avif", // visible
+  "https://i.postimg.cc/DwNHPrDz/fgdfgaczxbxzc.avif", // visible
+  "https://i.postimg.cc/jqh1F093/ghjcbcgsdf.jpg", // visible
+  "https://i.postimg.cc/pTJs4z0n/lkasdjaks.webp"  // visible
+    ];
+  
+
+    const categories = ["Floral", "Woody", "Citrus", "Oriental"];
+    const names = [
+      "Eternal Bloom",
+      "Midnight Forest",
+      "Citrus Dawn",
+      "Spice Route",
+      "Velvet Rose",
+      "Amber Glow",
+      "Sandalwood Sage",
+      "Ocean Veil",
+      "Jasmine Mist",
+      "Noir Essence",
+    ];
+
+    const perfumes = Array.from({ length: 50 }, (_, i) => {
+      const category = categories[i % categories.length];
+      return {
+        id: i + 1,
+        name: `${names[i % names.length]} ${i + 1}`,
+        description: category,
+        price: `₱${(3000 + (i % 20) * 100).toLocaleString()}`,
+        image: perfumeImages[i % perfumeImages.length],
+      };
+    });
+
+    const featured = perfumes.slice(0, 4);
+
+    const testimonials = [
+      {
+        name: "Sophia L.",
+        stars: 5,
+        comment:
+          "Absolutely divine! This scent lasts all day and turns heads wherever I go.",
+      },
+      {
+        name: "James R.",
+        stars: 5,
+        comment:
+          "The woody notes are perfect for evenings. AURA has redefined luxury for me.",
+      },
+      {
+        name: "Emma T.",
+        stars: 4,
+        comment: "Fresh and elegant citrus blend. Highly recommend for daily wear.",
+      },
+      {
+        name: "Michael K.",
+        stars: 5,
+        comment:
+          "Best purchase ever. The oriental spice is intoxicating and unique.",
+      },
+    ];
+
+    function renderProducts(products, containerId, gridClasses, isFeatured = false) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      products.forEach((product) => {
+        const card = document.createElement("div");
+        card.className =
+          "bg-white rounded-lg shadow-md overflow-hidden product-hover fade-in";
+        card.innerHTML = `
+          <div class="relative overflow-hidden">
+            <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover">
+            ${isFeatured
+              ? '<span class="absolute top-2 left-2 bg-gold text-white px-2 py-1 rounded text-sm font-medium">Best Seller</span>'
+              : ""}
+          </div>
+          <div class="p-4">
+            <h3 class="font-medium text-lg mb-1">${product.name}</h3>
+            <p class="text-gray-600 mb-2">${product.description}</p>
+            <p class="text-xl font-bold text-gold mb-4">${product.price}</p>
+            <button class="w-full bg-gold text-white py-2 rounded hover:bg-opacity-90 transition-colors">Add to Cart</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      observeScroll(container);
+    }
+
+    document.getElementById("filter").addEventListener("change", (e) => {
+      const filtered =
+        e.target.value === "all"
+          ? perfumes
+          : perfumes.filter(
+              (p) => p.description.toLowerCase() === e.target.value.toLowerCase()
+            );
+      renderProducts(filtered, "product-grid", "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5");
+    });
+
+    renderProducts(
+      perfumes,
+      "product-grid",
+      "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+    );
+    renderProducts(featured, "featured-grid", "grid-cols-1 md:grid-cols-2 lg:grid-cols-4", true);
+
+    function observeScroll(container) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
         });
+      });
+      container.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
+    }
 
-        // Show/hide scroll to top button
-        window.addEventListener('scroll', function() {
-            const scrollBtn = document.querySelector('.scroll-to-top');
-            if (window.pageYOffset > 300) {
-                scrollBtn.classList.add('visible');
-            } else {
-                scrollBtn.classList.remove('visible');
-            }
-        });
+    let currentSlide = 0;
+    function renderTestimonials() {
+      const inner = document.getElementById("carousel-inner");
+      inner.innerHTML = testimonials
+        .map(
+          (test) => `
+        <div class="carousel-item text-center p-8 bg-white rounded-lg shadow-lg">
+          <div class="flex justify-center mb-4">
+            ${"★".repeat(test.stars)}${"☆".repeat(5 - test.stars)}
+          </div>
+          <p class="text-lg italic mb-4">"${test.comment}"</p>
+          <h4 class="font-medium text-gold">${test.name}</h4>
+        </div>
+      `
+        )
+        .join("");
+      updateCarousel();
+    }
 
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+    function updateCarousel() {
+      const inner = document.getElementById("carousel-inner");
+      inner.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
 
-        // Add animation on scroll for stat cards
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % testimonials.length;
+      updateCarousel();
+    }
 
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + testimonials.length) % testimonials.length;
+      updateCarousel();
+    }
 
-        document.querySelectorAll('.stat-card, .feature-card, .application-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(card);
-        });
-    </script>
+    setInterval(nextSlide, 5000);
+    renderTestimonials();
+  </script>
 </body>
 </html>
